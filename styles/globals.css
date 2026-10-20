@@ -101,7 +101,7 @@
   body {
     background-color: var(--white);
     color: var(--ink);
-    font-family: "Archivo", "Noto Sans SC", Arial, sans-serif;
+    font-family: "DM Sans", Arial, sans-serif;
     scroll-behavior: smooth;
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
@@ -147,7 +147,7 @@
 
 @layer utilities {
   .font-mono-ui {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "DM Sans", Arial, sans-serif;
   }
 
   .text-balance {

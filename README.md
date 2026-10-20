@@ -33,5 +33,5 @@ npm run build
 
 新增插件、流程、Skill 或 Agent，在 content/exhibits.ts 的 exhibits 中维护；新增原有类型案例，在 content/portfolio.ts 的 projects 中维护。截图存入 assets 后使用模块导入，不引用临时目录。旧版 components/sections 和 components/modals 暂保留供参考，当前入口不使用它们。
 
-界面统一英文，使用 Archivo 与 Georgia。原始截图内文字保留。已有图片及视频文件未修改；缺少截图的展品使用 CSS 弥散渐变占位。外部字体不可用时使用系统字体回退。
+界面统一英文，使用 Fredoka 与 DM Sans：前者用于标志和标题，后者用于导航、二级信息与正文。原始截图内文字保留。已有图片及视频文件未修改；缺少截图的展品使用 CSS 弥散渐变占位。外部字体不可用时使用系统字体回退。
 

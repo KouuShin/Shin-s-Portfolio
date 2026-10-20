@@ -5,7 +5,6 @@
 @media(max-width:640px){.journal{padding:0 24px}.journal-header{height:80px}.journal-logo{font-size:28px}.journal-header nav{gap:22px;font-size:11px}.journal main{min-height:calc(100svh - 140px)}.editorial-home{height:calc(100svh - 140px);min-height:620px}.home-issue{top:4%;font-size:6px;letter-spacing:.8px}.issue-number{font-size:10px;margin-top:10px}.editorial-intro{left:41%;top:16%;width:59%}.editorial-intro h1{font-size:clamp(47px,11.8vw,73px);letter-spacing:-.06em}.editorial-intro>p{font-size:10px;margin-top:20px}.editorial-work-link{font-size:9px;margin-top:29px;padding-right:25px}.editorial-work-link em{font-size:12px}.editorial-work-link svg{width:17px}.home-portrait{left:0;top:46%;width:30vw}.home-portrait img{height:40vw;border-width:4px}.home-portrait span{font-size:8px;max-width:110px;line-height:1.5}.home-specimen{left:54%;bottom:6%;width:95px}.home-specimen img{height:55px}.home-specimen span{font-size:6px}.home-margin-note{display:none}.journal-footer{font-size:8px;min-height:60px}.journal-footer>span:nth-child(2){display:none}.editorial-work{padding-top:20px}.work-heading h1{font-size:32px}.work-tools{font-size:9px}.work-tools span{font-size:7px}.editorial-filters{gap:17px;margin-top:22px}.editorial-filters button{font-size:9px}.gallery-scene{height:auto;min-height:460px;padding-top:50px}.gallery-object{width:100%;margin-left:0}.gallery-print{padding:7px}.gallery-print>img{height:190px}.plugin-print{padding:25px 12px}.plugin-print>img{height:140px}.gallery-caption{margin-top:24px}.gallery-caption h2{font-size:19px}.gallery-caption p{font-size:11px}.gallery-margin{top:15px;left:0;font-size:8px}.gallery-margin>span{display:none}.gallery-hint{display:none}.print-open{opacity:1;font-size:8px;padding:5px;bottom:10px;right:10px}.gallery-navigation{margin-top:18px}.editorial-index{margin-top:25px;max-height:65vh}.editorial-index button{gap:12px;padding:17px 2px}.editorial-index strong{font-size:12px}.editorial-index small{font-size:8px}.editorial-about{padding:25px 0 40px;column-gap:25px;grid-template-columns:.8fr 1.2fr}.about-heading{margin-bottom:35px}.about-heading h1{font-size:42px}.editorial-about figure{width:100%}.editorial-about figure img{height:180px;border-width:4px}.editorial-about figcaption{font-size:8px;line-height:1.6}.about-letter{padding-top:0}.about-letter>p{font-size:11px;line-height:1.8}.about-letter>p:nth-of-type(3){font-size:14px}.about-letter details{font-size:9px}.journal-dialog{padding:22px;width:95vw;max-height:90svh}.journal-dialog .detail-header{top:-22px}.journal-dialog .evidence-image{padding:8px}.journal-dialog :is(p,li){font-size:11px}}
 @media(prefers-reduced-motion:reduce){.journal *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Expressive type, quiet reading: a personal signature rather than a poster replica. */
-@font-face{font-family:Fraunces;src:url('../assets/fonts/Fraunces-variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 .journal{--display:Fraunces,Georgia,serif;--motion:cubic-bezier(.16,1,.3,1)}
 .journal ::selection{background:#8e302b;color:#fff9ee}
 .journal-logo{font-family:var(--display);font-weight:750;font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.04em;font-size:34px}
@@ -53,4 +52,64 @@ figure.home-portrait{margin:0;cursor:default}.home-portrait figcaption{font-size
 
 
 .agent-film-detail video{display:block;width:100%;max-height:min(62vh,680px);object-fit:contain;background:#201f1c;margin:24px 0}.agent-film-detail ul{margin-top:28px}
+
+/* Approved blue editorial type system: character in the display, calm in the reading. */
+.journal{--display:Fredoka,'Arial Rounded MT Bold',sans-serif;--reading:'DM Sans',Arial,sans-serif;--ink:#252426;--accent:#d9322d;--blue:#24449f;font-family:var(--reading);font-weight:400;letter-spacing:-.012em}
+.journal ::selection{background:#24449f;color:#fffdf7}
+.journal :is(button,a,summary):focus-visible{outline:2px solid var(--blue)}
+.journal-logo{font-family:var(--display);font-size:clamp(35px,3.5vw,49px);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--blue)}
+.journal-logo .logo-dot{color:var(--accent)}
+.journal-header nav{font-family:var(--reading);font-size:14px;font-weight:500;letter-spacing:-.015em}
+.journal-header nav button[aria-current=page]:after{background:var(--blue);height:2px}
+.journal-header nav :is(button,a):hover{color:var(--blue)}
+.editorial-intro{left:51%;top:16%;width:47%;max-width:640px}
+.editorial-intro h1{font-family:var(--display);font-weight:600;font-size:clamp(84px,10vw,146px);line-height:.96;letter-spacing:-.045em;font-variation-settings:normal}
+.intro-greeting{font-family:var(--reading);font-weight:700;font-size:clamp(30px,3.7vw,54px);line-height:1.08;letter-spacing:-.045em;margin:0 0 13px;color:var(--ink)}
+.name-play{font-variation-settings:normal;padding-right:.04em}
+.name-play .letter{color:var(--blue)}
+.name-play .name-dot{color:var(--accent)}
+.name-play:hover,.name-play:focus-visible{font-variation-settings:normal}
+.editorial-intro>p{font-family:var(--reading);font-size:clamp(16px,1.35vw,20px);font-weight:400;line-height:1.52;letter-spacing:-.02em;max-width:24ch;color:#625f60;margin-top:23px}
+.editorial-work-link{font-size:16px;line-height:1.5;font-weight:500;margin-top:35px}
+.editorial-work-link em{font-family:var(--reading);font-size:clamp(19px,2vw,27px);font-style:italic;font-weight:500;letter-spacing:-.025em;font-variation-settings:normal}
+.editorial-work-link:hover{color:var(--blue)}
+.home-portrait{left:12%;top:19%;width:clamp(250px,29vw,430px);transform:none}
+.home-portrait:hover{transform:translateY(-5px)}
+.home-portrait .portrait-stack{aspect-ratio:3/4}
+.home-portrait figcaption,.home-portrait span{font-family:var(--reading);font-size:13px;font-style:italic;line-height:1.45;color:var(--accent)}
+.home-issue{font-family:var(--reading);font-size:10px;font-weight:600;letter-spacing:.15em;line-height:1.5}
+.issue-number{font-family:var(--reading);font-size:15px;font-style:italic;font-weight:500}
+.home-specimen{left:52%;bottom:5%;transform:none}
+.home-specimen:hover{transform:translateY(-4px)}
+.home-specimen span,.journal-footer{font-family:var(--reading);font-size:11px;letter-spacing:-.01em}
+.home-margin-note,.gallery-hint{font-family:var(--reading);font-style:italic}
+.work-heading h1,.about-heading h1,.photo-heading h1{font-family:var(--display);font-weight:500;font-variation-settings:normal;letter-spacing:-.035em;line-height:1.04}
+.work-heading h1,.about-heading h1{font-size:clamp(43px,5vw,72px)}
+.work-heading h1 em,.about-heading h1 em,.photo-heading em{font-family:inherit;font-weight:400;font-style:normal}
+.photo-heading h1{font-size:clamp(43px,5vw,72px)}
+.gallery-caption h2,.journal-dialog h2,.journal-dialog .case-story h3,.contact-dialog h2{font-family:var(--display);font-variation-settings:normal;font-weight:500;letter-spacing:-.025em}
+.gallery-caption h2{font-size:clamp(23px,2.5vw,34px);line-height:1.18}
+.gallery-caption p{font-family:var(--reading);font-size:15px;line-height:1.6;max-width:58ch;color:#625f60}
+.gallery-caption>span,.gallery-margin>span,.about-heading>span,.contact-eyebrow{font-family:var(--reading);font-size:10px;font-weight:600;letter-spacing:.11em}
+.gallery-caption{min-height:126px}
+.gallery-navigation,.editorial-index button>span{font-family:var(--reading);font-weight:500}
+.editorial-index strong{font-family:var(--reading);font-size:16px;font-weight:600}
+.editorial-index small,.work-tools span,.photo-slot figcaption,.photo-pagination small{font-family:var(--reading);font-size:11px}
+.editorial-filters button,.work-tools,.photo-heading p,.photo-pagination{font-family:var(--reading);font-size:13px;font-weight:500}
+.diffusion-art>span{font-family:var(--display);font-size:30px;font-style:normal;font-weight:500}
+.editorial-about figure{transform:none}
+.editorial-about figcaption{font-family:var(--reading);font-size:12px;font-style:italic}
+.about-letter{max-width:62ch}
+.about-letter>p,.journal-dialog :is(p,li){font-family:var(--reading);font-size:16px;line-height:1.7;letter-spacing:-.005em}
+.about-letter>p:nth-of-type(3){font-family:var(--reading);font-size:19px;font-style:italic;font-weight:500;color:var(--blue)}
+.journal-dialog h2{font-size:clamp(32px,3vw,44px)}
+.journal-dialog .case-story h3{font-size:clamp(20px,2vw,26px)}
+.journal-dialog .detail-header .mono,.mono,.case-facts dt,.case-facts dd{font-family:var(--reading)}
+.contact-dialog{font-family:var(--reading)}
+.contact-dialog h2{font-size:clamp(43px,7vw,68px)}
+.contact-email{font-family:var(--reading);font-weight:600;color:var(--blue)}
+.contact-dialog p{font-family:var(--reading);font-size:15px;line-height:1.55}
+.contact-close:focus-visible,.contact-email:focus-visible{outline-color:var(--blue)}
+@media(max-width:1000px){.editorial-intro{left:51%;top:19%;width:49%}.home-portrait{left:5%;top:23%;width:35vw}.home-specimen{left:53%}.editorial-intro h1{font-size:clamp(76px,11vw,124px)}}
+@media(max-width:640px){.journal-logo{font-size:31px}.journal-header nav{font-size:11px;gap:12px}.editorial-home{min-height:690px}.home-issue{top:5%;font-size:8px}.editorial-intro{left:0;top:14%;width:100%;max-width:none}.editorial-intro h1{font-size:clamp(74px,19vw,116px)}.intro-greeting{font-size:clamp(29px,8vw,42px);margin-bottom:8px}.editorial-intro>p{font-size:16px;margin-top:11px}.editorial-work-link{font-size:13px;margin-top:18px}.editorial-work-link em{font-size:18px}.home-portrait{left:2%;top:52%;width:min(43vw,190px)}.home-portrait .portrait-stack{aspect-ratio:3/4}.home-portrait figcaption{font-size:10px}.home-specimen{left:auto;right:0;bottom:8%;width:28vw}.work-heading h1,.about-heading h1,.photo-heading h1{font-size:clamp(36px,10vw,52px)}.gallery-caption h2{font-size:24px}.gallery-caption p,.about-letter>p,.journal-dialog :is(p,li){font-size:15px}.gallery-caption{min-height:142px}.photo-heading p{font-size:12px}.editorial-index strong{font-size:14px}.journal-dialog h2{font-size:31px}.contact-dialog p{font-size:14px}}
 
