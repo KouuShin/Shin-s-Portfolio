@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { exhibits, filters, type Exhibit } from './content/exhibits';
 import { timelineEntries } from './content/portfolio';
 import { ProjectCaseViewer } from './components/ProjectCaseViewer';
 import { ProjectFilmPreview } from './components/ProjectFilmPreview';
+import { CardSwap } from './components/CardSwap';
 import photo from './assets/sink-editorial-portrait.png';
 import { Photography } from './components/Photography';
 import './styles/studio.css';
@@ -15,7 +16,7 @@ export default function App(){
  const [page,setPage]=useState<Page>('Home');
  const [filter,setFilter]=useState('All');
  const [selected,setSelected]=useState('agent');
- const [direction,setDirection]=useState(1);
+
  const [showIndex,setShowIndex]=useState(false);
  const [detail,setDetail]=useState<Exhibit|null>(null);
  const contactDialog=useRef<HTMLDialogElement>(null);
@@ -23,7 +24,7 @@ export default function App(){
  const dialog=useRef<HTMLDialogElement>(null);
  const lastFocus=useRef<HTMLElement|null>(null);
  const reduced=useReducedMotion();
- const dragging=useRef(false);
+
  const filtered=exhibits.filter(x=>filter==='All'||x.category===filter);
  const active=filtered.find(x=>x.id===selected)||filtered[0];
  const index=filtered.indexOf(active);
@@ -31,11 +32,10 @@ export default function App(){
  const open=(item:Exhibit)=>{lastFocus.current=document.activeElement as HTMLElement;setZoom(false);setDetail(item);};
  const closing=useRef(false);
  const close=async()=>{if(closing.current)return;closing.current=true;try{if(dialog.current&&!reduced)await dialog.current.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(12px) scale(.985)'}],{duration:150,easing:'ease-in'}).finished;}finally{setDetail(null);closing.current=false;}};
- const browse=(dir:number)=>{setDirection(dir);setSelected(filtered[(index+dir+filtered.length)%filtered.length].id);};
+ const browse=(dir:number)=>{setSelected(filtered[(index+dir+filtered.length)%filtered.length].id);};
  useEffect(()=>{if(detail){dialog.current?.showModal();dialog.current?.scrollTo(0,0);if(!reduced)dialog.current?.animate([{opacity:0,transform:'translateY(20px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous;};}dialog.current?.close();lastFocus.current?.focus();},[detail]);
  const work=(id='agent')=>{setSelected(id);setFilter('All');go('Work');};
  useEffect(()=>{const pending=[photo,...exhibits.map(x=>x.image).filter(Boolean)] as string[];pending.forEach(src=>{const img=new Image();img.src=src;});},[]);
- const turnVariants={enter:{opacity:0,x:reduced?0:direction*48},show:{opacity:1,x:0},leave:{opacity:0,x:reduced?0:-direction*32}};
  return <div className="journal">
   <header className="journal-header"><button className="journal-logo" onClick={()=>go('Home')} aria-label="Sink home">Sink<span className="logo-dot">.</span></button><nav aria-label="Main navigation">{(['Work','Photography','About'] as Page[]).map(p=><button key={p} aria-current={page===p?'page':undefined} onClick={()=>go(p)}>{p}</button>)}<button onClick={()=>contactDialog.current?.showModal()}>Contact <ArrowUpRight size={12}/></button></nav></header>
   <motion.main key={page} initial={{opacity:reduced?1:.55}} animate={{opacity:1}} transition={{duration:.22}}>
@@ -48,19 +48,18 @@ export default function App(){
    </section>}
    {page==='Work'&&<section className="editorial-work" aria-label="Selected work">
     <div className="work-heading"><h1>Things<br/><em>in the making.</em></h1><div className="work-tools"><button onClick={()=>setShowIndex(!showIndex)} aria-expanded={showIndex}>{showIndex?'Close index −':'View index +'}</button><span>{exhibits.length} selected pieces</span></div></div>
-    <div className="editorial-filters" aria-label="Filter work">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);setDirection(1);}}>{f}<sup>{f==='All'?exhibits.length:exhibits.filter(x=>x.category===f).length}</sup></button>)}</div>
-    {showIndex?<div className="editorial-index">{filtered.map((x,i)=><button key={x.id} onClick={()=>{setSelected(x.id);setShowIndex(false);}}><span>{String(i+1).padStart(2,'0')}</span><strong>{x.title}</strong><small>{x.category}</small><ArrowUpRight size={16}/></button>)}</div>:<div className="gallery-scene">
+    <div className="editorial-filters" aria-label="Filter work">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);}}>{f}<sup>{f==='All'?exhibits.length:exhibits.filter(x=>x.category===f).length}</sup></button>)}</div>
+    {showIndex?<div className="editorial-index">{filtered.map((x,i)=><button key={x.id} onClick={()=>{setSelected(x.id);setShowIndex(false);}}><span>{String(i+1).padStart(2,'0')}</span><strong>{x.title}</strong><small>{x.category}</small><ArrowUpRight size={16}/></button>)}</div>:<div className="gallery-scene gallery-swap">
      <span className="gallery-margin">{active.category}<br/><span>{active.project?.date||'An ongoing practice'}</span></span>
      <div className="gallery-object">
-      <AnimatePresence mode="popLayout" initial={false}><motion.div key={active.id} variants={turnVariants} initial="enter" animate="show" exit="leave" transition={{duration:reduced?0:.32,ease:[.16,1,.3,1]}} drag={reduced?false:'x'} dragConstraints={{left:0,right:0}} dragElastic={.45} dragMomentum={false} dragTransition={{bounceStiffness:420,bounceDamping:38}} onDragStart={()=>{dragging.current=true;}} onDragEnd={(_,info)=>{if(Math.abs(info.offset.x)>55)browse(info.offset.x<0?1:-1);window.setTimeout(()=>{dragging.current=false;},120);}} className="gallery-dragger">
-       <button className={`gallery-print ${active.category==='Plugins'?'plugin-print':''}`} onClick={()=>{if(!dragging.current)open(active);}} aria-label={`Open ${active.title}`}>
-        {active.video||active.project?.video?<ProjectFilmPreview key={active.id} src={(active.video||active.project?.video)!} poster={active.image} title={active.title} enabled={!detail}/>:active.image?<img draggable={false} src={active.image} alt={active.title}/>:<div className="diffusion-art"><span>Ideas,<br/>taking shape.</span><small>SCREENSHOT FORTHCOMING</small></div>}
-        <span className="print-open">{active.video||active.project?.video?'Play film':'Open project'} <ArrowUpRight size={13}/></span>
-       </button>
+      <CardSwap cards={filtered.map(item=>({id:item.id,title:item.title,src:item.image}))} activeId={active.id} onSelect={setSelected} renderMedia={(card,front)=>{
+       const item=filtered.find(x=>x.id===card.id)!;
+       return item.video||item.project?.video?<ProjectFilmPreview src={(item.video||item.project?.video)!} poster={item.image} title={item.title} enabled={front&&!detail}/>:item.image?<img className="csw-photo" draggable={false} src={item.image} alt={item.title}/>:<div className="diffusion-art"><span>Ideas,<br/>taking shape.</span><small>SCREENSHOT FORTHCOMING</small></div>;
+      }}/>
       <div className="gallery-caption" aria-live="polite"><span>{active.tag}</span><h2>{active.title}</h2><p>{active.description}</p></div>
-      </motion.div></AnimatePresence>
+      <button className="csw-open" onClick={()=>open(active)} aria-label={`Open ${active.title}`}>{active.video||active.project?.video?'Play film':'Open project'} <ArrowUpRight size={13}/></button>
       <div className="gallery-navigation"><button aria-label="Previous project" onClick={()=>browse(-1)}><ArrowLeft size={17}/></button><span>{String(index+1).padStart(2,'0')} <i>/</i> {String(filtered.length).padStart(2,'0')}</span><button aria-label="Next project" onClick={()=>browse(1)}><ArrowRight size={17}/></button></div>
-     </div><span className="gallery-hint">Drag to browse.<br/>Click to look closer.</span>
+     </div><span className="gallery-hint">Drag to browse.<br/>Click to swap cards.</span>
     </div>}
    </section>}
    {page==='Photography'&&<Photography/>}

@@ -113,3 +113,105 @@ figure.home-portrait{margin:0;cursor:default}.home-portrait figcaption{font-size
 @media(max-width:1000px){.editorial-intro{left:51%;top:19%;width:49%}.home-portrait{left:5%;top:23%;width:35vw}.home-specimen{left:53%}.editorial-intro h1{font-size:clamp(76px,11vw,124px)}}
 @media(max-width:640px){.journal-logo{font-size:31px}.journal-header nav{font-size:11px;gap:12px}.editorial-home{min-height:690px}.home-issue{top:5%;font-size:8px}.editorial-intro{left:0;top:14%;width:100%;max-width:none}.editorial-intro h1{font-size:clamp(74px,19vw,116px)}.intro-greeting{font-size:clamp(29px,8vw,42px);margin-bottom:8px}.editorial-intro>p{font-size:16px;margin-top:11px}.editorial-work-link{font-size:13px;margin-top:18px}.editorial-work-link em{font-size:18px}.home-portrait{left:2%;top:52%;width:min(43vw,190px)}.home-portrait .portrait-stack{aspect-ratio:3/4}.home-portrait figcaption{font-size:10px}.home-specimen{left:auto;right:0;bottom:8%;width:28vw}.work-heading h1,.about-heading h1,.photo-heading h1{font-size:clamp(36px,10vw,52px)}.gallery-caption h2{font-size:24px}.gallery-caption p,.about-letter>p,.journal-dialog :is(p,li){font-size:15px}.gallery-caption{min-height:142px}.photo-heading p{font-size:12px}.editorial-index strong{font-size:14px}.journal-dialog h2{font-size:31px}.contact-dialog p{font-size:14px}}
 
+
+/* ══ Card swap ════════════════════════════════════════════
+   components/CardSwap.tsx. A stack in depth; each card's slot arrives as
+   --t. Cards are the slab, a title row and a photo with a concentric
+   corner. No shadows: depth is the stack and a hairline edge */
+/* Bencho's fill-on maps directly to --ink and fill-slab to --paper.
+   --t is a per-card transform, not a typography token. Text inherits
+   the existing UI face; no Bencho variables are added to globals. */
+.csw {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+}
+.csw:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.csw-canvas { position: absolute; top: 0; left: 0; transform-origin: top left; }
+.csw-stage {
+  position: absolute;
+  left: 40px;
+  bottom: 70px;
+  /* flat, so paint order is the z-index: a card sent back goes behind
+     at once. The origin is the block's middle, where it was on .csw */
+  perspective: 1000px;
+  perspective-origin: 340px 170px;
+}
+/* a card is a photo in a thin slab frame, its corner concentric
+   with the photo's, and a solid label pill in the corner */
+.csw-card {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  transform: var(--t);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.csw-card[data-hidden] { opacity: 0; }
+.csw-card[data-front] { cursor: grab; touch-action: pan-y; pointer-events: auto; }
+.csw-card[data-front]:active { cursor: grabbing; }
+.csw-media { width: 100%; height: calc(100% - 46px); border-radius: 17px; overflow: hidden; pointer-events: none; }
+.csw-photo,
+.csw .gallery-film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Preserve complete product screens and existing artwork. */
+  object-fit: contain;
+  border-radius: 17px;
+  pointer-events: none;
+}
+.csw .diffusion-art { height: 100%; }
+.csw-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* The stack reserves its full depth in normal flow. Its caption and
+   navigation never depend on a fixed viewport height. */
+.gallery-swap { height: auto; min-height: 0; padding-block: 20px 40px; }
+.gallery-swap .gallery-object { width: min(76%, 760px); min-width: 0; margin-left: 0; }
+.gallery-swap .gallery-caption { margin-top: 14px; min-height: 0; }
+.csw-open { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; padding: 8px 4px; color: var(--accent); font: inherit; font-size: 13px; }
+.csw-open:hover { color: var(--blue); }
+.gallery-swap .gallery-navigation { margin-top: 0; }
+.gallery-swap .gallery-margin { left: 0; top: 24%; }
+.gallery-swap .gallery-hint { right: 0; bottom: 24%; }
+@media (max-width: 1000px) {
+  .gallery-swap { flex-wrap: wrap; }
+  .gallery-swap .gallery-object { width: min(100%, 760px); }
+  .gallery-swap .gallery-margin { position: static; width: 100%; }
+  .gallery-swap .gallery-margin br { display: none; }
+  .gallery-swap .gallery-margin>span { margin-left: 14px; }
+  .gallery-swap .gallery-hint { position: static; width: 100%; margin-top: 18px; text-align: center; }
+}
+@media (max-width: 640px) {
+  .gallery-swap { padding-block: 20px 30px; }
+  .gallery-swap .gallery-caption { margin-top: 12px; }
+  .gallery-swap .gallery-margin { font-size: 12px; }
+  .csw-tag { font-size: 20px; bottom: 7px; }
+  .gallery-swap .gallery-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .csw-card { transition: none; }
+}
