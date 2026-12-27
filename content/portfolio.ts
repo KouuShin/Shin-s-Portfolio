@@ -177,64 +177,25 @@ export const projects: PortfolioProject[] = [
     title: 'AI 明检',
     label: 'Main Case / AI Assessment',
     date: '2026.05 - Now',
-    role: 'AI Product Design / BA / Prototype',
-    type: 'Volvo sales training and assessment system',
-    description:
-      'Designed a Volvo sales assessment product that turns manual “Mingjian” checks into an AI dialogue, scoring, and coaching loop. The system connects PC-side task configuration, AI customer agents, App-side voice exams, role-based dashboards, and personalized AI improvement reports.',
+    role: '业务背景、目标说明与原型试用',
+    type: '汽车销售语音考核方案',
+    description: '业务人员配置考核任务，学员与模拟客户进行语音对话，店长查看完成情况和报告。',
     contribution: [
-      'Defined the product background: replace costly, inconsistent manual sales checks with a reusable AI dialogue assessment workflow.',
-      'Mapped four role boundaries: group business team, AI customer agent, store manager, and frontline sales learner.',
-      'Designed PC-side flows for AI customer agent management, Mingjian task creation, custom scoring dimensions, dealer dispatch scope, and data dashboards.',
-      'Designed App and PC learner flows for task calendar, exam detail, anti-cheating check, voice-based customer simulation, scoring-in-progress state, and final report review.',
-      'Specified AI behavior: prompt-controlled customer persona loading, dynamic objections, guided dialogue continuation, time-limit handling, multi-question switching, transcript analysis, custom-dimension scoring, and personalized improvement advice.',
-      'Produced PRD, cross-role business flow, PC/App HTML prototypes, permission rules, status transitions, validation rules, and report interaction logic.',
+      '我向 AI 说明销售考核的背景和预期体验，由 AI 协助实现方案和原型，再由我试用并检查结果。',
     ],
-    cardHighlights: [
-      'Achievement: transformed manual Mingjian checks into an AI dialogue, scoring, and coaching workflow.',
-      'Role: owned PRD structure, cross-role flows, PC/App prototype logic, scoring rules, and permissions.',
-      'Skills: AI agent configuration, custom rubrics, voice exam flow, dashboard logic, report design.',
-    ],
-    problem:
-      'Traditional manual Mingjian checks were expensive, inconsistent, hard to scale, and difficult to turn into continuous coaching.',
-    outcome:
-      'A reusable assessment workflow connecting task setup, AI customer simulation, voice examination, scoring, dashboards, and personalized improvement reports.',
-    skills: [
-      'AI product design',
-      'Business analysis',
-      'Prompt-controlled scoring',
-      'PC/App prototyping',
-      'Role permission modeling',
-    ],
+    problem: '同一次考核涉及业务人员、销售学员和店长。每个人在什么时候操作、需要看见什么信息？',
+    outcome: '现有方案覆盖 PC 端任务配置和学员端语音考核，包含评分规则、权限与报告交互。',
     detailSections: [
-      {
-        title: 'Product Background',
-        body:
-          'The project replaces one-off manual sales inspections with a standardized AI assessment loop. Business teams can configure tasks and scoring dimensions, learners complete voice-based customer simulations, and managers review reports and improvement suggestions.',
-      },
-      {
-        title: 'System Roles',
-        items: [
-          'Group business team: creates Mingjian tasks, configures AI customer agents, defines scoring dimensions, and dispatches dealer scope.',
-          'AI customer agent: loads persona, product background, objection strategy, and dialogue rules through prompt-controlled behavior.',
-          'Store manager: tracks completion, reviews learner progress, and manages team-side assessment follow-up.',
-          'Frontline learner: receives tasks, enters voice simulation, completes anti-cheating checks, and reviews scoring reports.',
-        ],
-      },
-      {
-        title: 'Core Product Design',
-        items: [
-          'PC-side task configuration: agent management, Mingjian task setup, custom scoring dimensions, dealer dispatch, and data dashboard.',
-          'App/PC learner path: task calendar, exam detail, anti-cheating check, voice customer simulation, scoring state, and final report review.',
-          'AI behavior rules: dynamic objections, guided continuation, time-limit handling, multi-question switching, transcript analysis, and personalized coaching.',
-        ],
-      },
-      {
-        title: 'Deliverables',
-        items: [
-          'PRD v1.0, cross-role business flow, permission rules, status transitions, validation logic, and report interaction rules.',
-          'PC and App HTML prototype direction for task creation, customer agent configuration, exam execution, and result review.',
-        ],
-      },
+      { title: '任务怎样流转', items: [
+        '业务人员设定模拟客户、考核范围和评分维度，再向门店下发任务。',
+        '学员从任务日历进入考核，确认要求，开始与模拟客户对话。',
+        '对话结束后进入评分中状态，生成报告后可以查看分项结果和建议。',
+        '店长查看团队的完成情况，跟进后续训练。',
+      ] },
+      { title: '加载超时，考试资格怎么办？', body: '学员已经进入考核，系统却迟迟没有加载完成。需求中约定，加载超过 5 秒时提示网络异常，暂停计时，并保留这次考试资格。等待系统的时间不应计入学员的作答时间。' },
+      { title: '怎样验收这条规则', body: '让加载请求超过 5 秒，观察学员是否看到暂停提示，核对剩余时间和可用考试次数是否保持一致。这是按需求列出的验收方法，实际运行结果待核实。' },
+      { title: '我的进一步设想：中断后，学员最想知道什么？', body: '我担心学员断网后最着急的是“刚才的回答还在吗”。我希望自动保存进度，只在确认保存成功后告诉学员保存到了哪里、从哪一步继续。错过考试是另一种情况：如果允许补考，就提供申请入口；需要人工处理时，显示负责人的联系方式。' },
+      { title: '我会怎样试用', body: '我会沿学员的操作顺序走一遍：答题时断网，再重新进入，核对提示与实际恢复的答案；再用一项已过期的任务，检查能否找到补考申请或联系人。这是验证计划，续考和补考仍是设计设想。' },
     ],
     image: aiMingjianCover,
     images: [aiMingjianCover],

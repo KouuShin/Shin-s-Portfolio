@@ -32,5 +32,4 @@ html = html
   .replace(scriptMatch[0], '')
   .replace('</body>', () => `  <script type="module">\n${js}\n${runtimeProbe}\n  </script>\n</body>`);
 
-writeFileSync(htmlPath, html, 'utf8');
 writeFileSync(join(dist, 'local-preview.html'), html, 'utf8');
