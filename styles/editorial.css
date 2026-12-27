@@ -215,3 +215,5 @@ figure.home-portrait{margin:0;cursor:default}.home-portrait figcaption{font-size
 @media (prefers-reduced-motion: reduce) {
   .csw-card { transition: none; }
 }
+
+.editorial-work-link { width: fit-content; z-index: 2; }
