@@ -50,8 +50,8 @@ export default function App(){
    {page==='Home'&&<section className="editorial-home" aria-label="Introduction">
     <div className="home-issue"><span>SELECTED WORK &</span><span>ONGOING EXPLORATIONS</span><span className="issue-number">2026 — ∞</span></div>
     <figure className="home-portrait"><span className="portrait-stack"><img src={photo} alt="Sink — blue print portrait with red hand-drawn details"/></span><figcaption>a little more me</figcaption></figure>
-    <div className="editorial-intro"><h1><span className="intro-greeting">Hello, I’m</span><br/><span className="name-play" aria-label="Sink"><span className="letter">S</span><span className="letter">i</span><span className="letter">n</span><span className="letter">k</span><span className="name-dot">.</span></span></h1><p>我是寇欣怡。<br/>我参与汽车业务系统与制造业 AI 项目的需求梳理。</p><button className="editorial-work-link" onClick={()=>work()}>我的项目<br/><em>从 AI 明检开始</em><ArrowUpRight size={23}/></button></div>
-    <button className="home-specimen" onClick={()=>open(orderedWork[0])} aria-label="阅读 AI 明检案例"><img src={exhibits.find(x=>x.id==='ai-check')?.image} alt="Original AI Mingjian artwork"/><span>AI 明检 / 语音考核方案</span></button>
+    <div className="editorial-intro"><h1><span className="intro-greeting">Hello, I’m</span><br/><span className="name-play" aria-label="Sink"><span className="letter">S</span><span className="letter">i</span><span className="letter">n</span><span className="letter">k</span><span className="name-dot">.</span></span></h1><p>我是寇欣怡。<br/>我参与汽车业务系统与制造业 AI 项目的需求梳理。</p><div className="home-actions"><button className="editorial-work-link" onClick={()=>work()}>我的项目<br/><em>从 AI 明检开始</em><ArrowUpRight size={23}/></button>
+    <button className="home-specimen" onClick={()=>open(orderedWork[0])} aria-label="阅读 AI 明检案例"><img src={exhibits.find(x=>x.id==='ai-check')?.image} alt="Original AI Mingjian artwork"/><span>AI 明检 / 语音考核方案</span></button></div></div>
     <span className="home-margin-note">A little curiosity goes a long way.</span>
    </section>}
    {page==='Work'&&<section className="editorial-work" aria-label="Selected work">
