@@ -16,6 +16,8 @@ import synapseWorkflow from '@/assets/synapse-workflow.png';
 import bikeRentalVideo from '@/assets/bikerental_demo.mp4';
 import bikeRentalCover from '@/assets/ai_dealer_cover_page.png';
 import aiMingjianCover from '@/assets/ai-mingjian_cover_page.png';
+import aiMingjianStudy from '@/assets/ai-mingjian-study.png';
+import aiMingjianWorkspace from '@/assets/ai-mingjian-workspace.png';
 import sleepCover from '@/assets/ai_beautiful_cover.png';
 import sleepVideo from '@/assets/助眠demo.mp4';
 
@@ -197,8 +199,8 @@ export const projects: PortfolioProject[] = [
       { title: '我的进一步设想：中断后，学员最想知道什么？', body: '我担心学员断网后最着急的是“刚才的回答还在吗”。我希望自动保存进度，只在确认保存成功后告诉学员保存到了哪里、从哪一步继续。错过考试是另一种情况：如果允许补考，就提供申请入口；需要人工处理时，显示负责人的联系方式。' },
       { title: '我会怎样试用', body: '我会沿学员的操作顺序走一遍：答题时断网，再重新进入，核对提示与实际恢复的答案；再用一项已过期的任务，检查能否找到补考申请或联系人。这是验证计划，续考和补考仍是设计设想。' },
     ],
-    image: aiMingjianCover,
-    images: [aiMingjianCover],
+    image: aiMingjianStudy,
+    images: [aiMingjianWorkspace, aiMingjianCover],
     accent: '#2457ff',
     kind: 'gallery',
   },
