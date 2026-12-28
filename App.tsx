@@ -13,7 +13,7 @@ import './styles/studio.css';
 import './styles/editorial.css';
 
 type Page='Home'|'Work'|'Photography'|'About';
-const caseOrder = ['ai-check', 'flow'];
+const caseOrder = ['flow', 'ai-check', 'agent', 'synapse'];
 const themes: Record<string, string[]> = {
   '工程资料与复核': ['agent', 'business', 'flow', 'reader', 'tiler', 'step'],
   '从业务需求到任务': ['ai-check', 'synapse', 'skills', 'skill-agent'],
@@ -28,9 +28,9 @@ const orderedWork = [
 export default function App(){
  const [page,setPage]=useState<Page>('Home');
  const [filter,setFilter]=useState('All');
- const [selected,setSelected]=useState('ai-check');
+ const [selected,setSelected]=useState('flow');
 
- const [showIndex,setShowIndex]=useState(false);
+ const [showIndex,setShowIndex]=useState(true);
  const [detail,setDetail]=useState<Exhibit|null>(null);
  const contactDialog=useRef<HTMLDialogElement>(null);
 
@@ -49,22 +49,21 @@ export default function App(){
  const close=async()=>{if(closing.current)return;closing.current=true;try{if(dialog.current&&!reduced)await dialog.current.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(12px) scale(.985)'}],{duration:150,easing:'ease-in'}).finished;}finally{setDetail(null);closing.current=false;}};
  const browse=(dir:number)=>{setSelected(filtered[(index+dir+filtered.length)%filtered.length].id);};
  useEffect(()=>{if(detail){dialog.current?.showModal();dialog.current?.scrollTo(0,0);if(!reduced)dialog.current?.animate([{opacity:0,transform:'translateY(20px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous;};}dialog.current?.close();lastFocus.current?.focus();},[detail]);
- const work=(id='ai-check')=>{setSelected(id);setFilter('All');setShowIndex(false);go('Work');};
- useEffect(()=>{const pending=[photo,...exhibits.map(x=>x.image).filter(Boolean)] as string[];pending.forEach(src=>{const img=new Image();img.src=src;});},[]);
+ const work=(id='flow')=>{setSelected(id);setFilter('All');setShowIndex(true);go('Work');};
  return <div className="journal">
   <header className="journal-header"><button className="journal-logo" onClick={()=>go('Home')} aria-label="Sink home">Sink<span className="logo-dot">.</span></button><nav aria-label="Main navigation">{(['Work','Photography','About'] as Page[]).map(p=><button key={p} aria-current={page===p?'page':undefined} onClick={()=>go(p)}>{p}</button>)}<button onClick={()=>contactDialog.current?.showModal()}>Contact <ArrowUpRight size={12}/></button></nav></header>
   <motion.main key={page} initial={{opacity:reduced?1:.55}} animate={{opacity:1}} transition={{duration:.22}}>
    {page==='Home'&&<section className="editorial-home" aria-label="Introduction">
     <div className="home-issue"><span>SELECTED WORK &</span><span>ONGOING EXPLORATIONS</span><span className="issue-number">2026 — ∞</span></div>
     <figure className="home-portrait"><span className="portrait-stack"><img src={photo} alt="Sink — blue print portrait with red hand-drawn details"/></span><figcaption>a little more me</figcaption></figure>
-    <div className="editorial-intro"><h1><span className="intro-greeting">Hello, I’m</span><br/><span className="name-play" aria-label="Sink"><span className="letter">S</span><span className="letter">i</span><span className="letter">n</span><span className="letter">k</span><span className="name-dot">.</span></span></h1><p>我是寇欣怡。<br/>我参与汽车业务系统与制造业 AI 项目的需求梳理。</p><div className="home-actions"><button className="editorial-work-link" onClick={()=>work()}>我的项目<br/><em>从 AI 明检开始</em><ArrowUpRight size={23}/></button>
-    <button className="home-specimen" onClick={()=>open(orderedWork[0])} aria-label="阅读 AI 明检案例"><img src={exhibits.find(x=>x.id==='ai-check')?.image} alt="Original AI Mingjian artwork"/><span>AI 明检 / 语音考核方案</span></button></div></div>
+    <div className="editorial-intro"><h1><span className="intro-greeting">Hello, I’m</span><br/><span className="name-play" aria-label="Sink"><span className="letter">S</span><span className="letter">i</span><span className="letter">n</span><span className="letter">k</span><span className="name-dot">.</span></span></h1><p>我是寇欣怡。<br/>我参与汽车业务系统与制造业 AI 项目的需求梳理。</p><div className="home-actions"><button className="editorial-work-link" onClick={()=>work()}>我的项目<br/><em>浏览精选案例</em><ArrowUpRight size={23}/></button>
+    <button className="home-specimen" onClick={()=>open(exhibits.find(item=>item.id==='ai-check')!)} aria-label="阅读 AI 明检案例"><img src={exhibits.find(x=>x.id==='ai-check')?.image} alt="Original AI Mingjian artwork"/><span>AI 明检 / 语音考核方案</span></button></div></div>
     <span className="home-margin-note">A little curiosity goes a long way.</span>
    </section>}
    {page==='Work'&&<section className="editorial-work" aria-label="Selected work">
-    <div className="work-heading"><h1>Things<br/><em>in the making.</em></h1><div className="work-tools"><button onClick={()=>setShowIndex(!showIndex)} aria-expanded={showIndex}>{showIndex?'Close index −':'View index +'}</button><span>{exhibits.length} selected pieces</span></div></div>
+    <div className="work-heading"><h1>Things<br/><em>in the making.</em></h1><div className="work-tools"><button onClick={()=>setShowIndex(!showIndex)} aria-expanded={showIndex}>{showIndex?'切换叠卡':'切换列表'}</button><span>{exhibits.length} selected pieces</span></div></div>
     <div className="editorial-filters" aria-label="Filter work">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);}}>{f}<sup>{f==='All'?exhibits.length:exhibits.filter(x=>matchesTheme(x, f)).length}</sup></button>)}</div>
-    {showIndex?<div className="editorial-index">{filtered.map((x,i)=><button key={x.id} onClick={()=>{setSelected(x.id);setShowIndex(false);}}><span>{String(i+1).padStart(2,'0')}</span><strong>{recruiterCases[x.id]?.title ?? x.title}</strong><small>{x.category}</small><ArrowUpRight size={16}/></button>)}</div>:<div className="gallery-scene gallery-swap">
+    {showIndex?<div className="editorial-index">{filtered.map((x,i)=><button key={x.id} onClick={()=>open(x)}><span>{String(i+1).padStart(2,'0')}</span><strong>{recruiterCases[x.id]?.title ?? x.title}<small className="index-summary">{recruiterCases[x.id]?.summary ?? x.description}</small></strong><small>{x.project?.date ?? x.category}</small><ArrowUpRight size={16}/></button>)}</div>:<div className="gallery-scene gallery-swap">
      <span className="gallery-margin">{active.category}<br/><span>{active.project?.date||'An ongoing practice'}</span></span>
      <div className="gallery-object">
       <CardSwap cards={filtered.map(item => ({ id: item.id, title: item.title, src: covers[`./assets/covers/${item.id}.png`] }))} activeId={active.id} onSelect={setSelected} />

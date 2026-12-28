@@ -290,3 +290,5 @@ body:has(.contact-dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   .editorial-case .story-spread { grid-template-columns: 1fr; padding-block: 20px 36px; }
 }
+.editorial-index { max-height: none; } .editorial-index .index-summary { display:block; margin-top:5px; font-weight:400; color:#625f60; }
+.story-facts { margin:22px 0 0; font-size:14px; } .story-facts div { display:grid; grid-template-columns:7em 1fr; gap:12px; padding:8px 0; border-top:1px solid #d4cfc6; } .story-facts dd { margin:0; }

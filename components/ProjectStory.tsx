@@ -30,6 +30,12 @@ export function ProjectStory({ item, cover, title }: { item: Exhibit; cover: str
       <p className="story-label">{item.tag}</p>
       <h2 id="project-title">{title}</h2>
       <p className="story-question">{question}</p>
+      <dl className="story-facts">
+        {item.project?.date && <div><dt>时间</dt><dd>{item.project.date}</dd></div>}
+        {item.project?.role && <div><dt>角色</dt><dd>{item.project.role}</dd></div>}
+        <div><dt>可查看的材料</dt><dd>{video ? '项目演示' : primary ? '项目截图' : '架构示意'}</dd></div>
+        {context && <div><dt>当前进展</dt><dd>{context.status}</dd></div>}
+      </dl>
     </header>
     <motion.figure initial={reduced ? false : { opacity: .72, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
       {video
@@ -40,7 +46,7 @@ export function ProjectStory({ item, cover, title }: { item: Exhibit; cover: str
     </div>
     {context && <section className="story-copy">
       <h3>我的参与和判断</h3>
-      <p>{context.role}</p><p>{context.decision}</p><p>{context.status}</p>
+      <p>{context.role}</p><p>{context.decision}</p>
     </section>}
     {item.project?.detailSections?.map(section => <section className="story-copy" key={section.title}>
       <h3>{section.title}</h3>
