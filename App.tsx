@@ -30,7 +30,7 @@ export default function App(){
  const [filter,setFilter]=useState('All');
  const [selected,setSelected]=useState('flow');
 
- const [showIndex,setShowIndex]=useState(true);
+ const [showIndex,setShowIndex]=useState(false);
  const [detail,setDetail]=useState<Exhibit|null>(null);
  const contactDialog=useRef<HTMLDialogElement>(null);
 
@@ -49,7 +49,7 @@ export default function App(){
  const close=async()=>{if(closing.current)return;closing.current=true;try{if(dialog.current&&!reduced)await dialog.current.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(12px) scale(.985)'}],{duration:150,easing:'ease-in'}).finished;}finally{setDetail(null);closing.current=false;}};
  const browse=(dir:number)=>{setSelected(filtered[(index+dir+filtered.length)%filtered.length].id);};
  useEffect(()=>{if(detail){dialog.current?.showModal();dialog.current?.scrollTo(0,0);if(!reduced)dialog.current?.animate([{opacity:0,transform:'translateY(20px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous;};}dialog.current?.close();lastFocus.current?.focus();},[detail]);
- const work=(id='flow')=>{setSelected(id);setFilter('All');setShowIndex(true);go('Work');};
+ const work=(id='flow')=>{setSelected(id);setFilter('All');setShowIndex(false);go('Work');};
  return <div className="journal">
   <header className="journal-header"><button className="journal-logo" onClick={()=>go('Home')} aria-label="Sink home">Sink<span className="logo-dot">.</span></button><nav aria-label="Main navigation">{(['Work','Photography','About'] as Page[]).map(p=><button key={p} aria-current={page===p?'page':undefined} onClick={()=>go(p)}>{p}</button>)}<button onClick={()=>contactDialog.current?.showModal()}>Contact <ArrowUpRight size={12}/></button></nav></header>
   <motion.main key={page} initial={{opacity:reduced?1:.55}} animate={{opacity:1}} transition={{duration:.22}}>
