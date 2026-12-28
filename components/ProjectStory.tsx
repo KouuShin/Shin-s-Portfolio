@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import type { Exhibit } from '../content/exhibits';
+import { engineeringChapters, type Exhibit } from '../content/exhibits';
 import { recruiterCases } from '../content/recruiterCases';
 
 const stories: Record<string, [string, string]> = {
@@ -48,6 +48,10 @@ export function ProjectStory({ item, cover, title }: { item: Exhibit; cover: str
       <h3>我的参与和判断</h3>
       <p>{context.role}</p><p>{context.decision}</p>
     </section>}
+    {item.id === 'flow' && engineeringChapters.map(chapter => <section className="story-spread" key={chapter.id}>
+      <div><h3>{chapter.title}</h3><p>{chapter.text}</p></div>
+      {chapter.image && <figure><img src={chapter.image} alt={chapter.title} loading="lazy" /></figure>}
+    </section>)}
     {item.project?.detailSections?.map(section => <section className="story-copy" key={section.title}>
       <h3>{section.title}</h3>
       {section.body && <p>{section.body}</p>}

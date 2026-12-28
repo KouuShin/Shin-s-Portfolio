@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
-import { exhibits, type Exhibit } from './content/exhibits';
+import { publishedExhibits as exhibits, type Exhibit } from './content/exhibits';
 import { timelineEntries } from './content/portfolio';
 import { recruiterCases } from './content/recruiterCases';
 import { ProjectStory } from './components/ProjectStory';
@@ -13,10 +13,10 @@ import './styles/studio.css';
 import './styles/editorial.css';
 
 type Page='Home'|'Work'|'Photography'|'About';
-const caseOrder = ['flow', 'ai-check', 'agent', 'synapse'];
+const caseOrder = ['flow', 'ai-check', 'synapse'];
 const themes: Record<string, string[]> = {
-  '工程资料与复核': ['agent', 'business', 'flow', 'reader', 'tiler', 'step'],
-  '从业务需求到任务': ['ai-check', 'synapse', 'skills', 'skill-agent'],
+  '工程资料与复核': ['flow'],
+  '从业务需求到任务': ['ai-check', 'synapse', 'skill-agent'],
   '日常产品探索': ['bike-rental', 'sleep-companion'],
 };
 const filters = ['All', ...Object.keys(themes)];
