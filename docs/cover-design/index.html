@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>Sink · Selected work / twelve covers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;font-family:Arial,"Microsoft YaHei",sans-serif;color:#242525}
+main{display:grid;grid-template-columns:repeat(3,760px);gap:18px;padding:28px;width:max-content}
+article{width:760px;height:400px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);isolation:isolate}
+.type{position:absolute;z-index:2;left:36px;top:43px;width:335px}.type small{display:block;font:600 11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:24px}
+h2{margin:0;font:600 57px/.96 Arial,sans-serif;letter-spacing:-3.7px}.cn{position:absolute;bottom:30px;left:36px;z-index:2;font-size:15px;letter-spacing:1px}
+.art{position:absolute;left:355px;top:0;width:405px;height:400px}.art svg{width:100%;height:100%;overflow:visible}.art img{position:absolute;display:block}
+.panel{background:white;border:4px solid #eff0ed;border-radius:9px;box-shadow:0 16px 32px #12182b24;overflow:hidden;position:absolute}
+.panel img{position:static;width:100%}.wide{width:580px;left:8px;top:105px;transform:rotate(-5deg)}.wide img{width:100%}
+.workbench{left:20px;top:70px;width:560px;height:286px;transform:rotate(-4deg)}.workbench img{width:780px;max-width:none;transform:translate(-65px,-12px)}
+.syn{width:520px;left:34px;top:81px;transform:rotate(4deg)}.sleep{height:342px;left:107px;top:35px;border-radius:22px;border:6px solid #eeede6;transform:rotate(7deg);box-shadow:14px 20px 42px #29314e40}
+.paper{position:absolute;background:#fffdf6;width:187px;height:222px;box-shadow:4px 13px 24px #282a321c;padding:22px;color:#283747;font:600 33px/1 Arial}.paper i{display:block;height:2px;background:currentColor;opacity:.27;margin:12px 0}.paper b{display:block;font:11px monospace;margin:60px 0 8px}
+</style><main></main><script>
+const asset='../../assets/';
+const sequence=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const svg=body=>'<svg viewBox="0 0 405 400" fill="none" aria-hidden="true">'+body+'</svg>';
+const line=(d,c,w=1)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const panel=(cls,file)=>'<div class="panel '+cls+'"><img src="'+asset+file+'"></div>';
+const label=(x,y,t,color)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="Consolas,monospace" font-size="13">'+t+'</text>';
+const sheet=(format,x,y,angle,color)=>'<div class="paper" style="left:'+x+'px;top:'+y+'px;transform:rotate('+angle+'deg);background:'+color+'">'+format+'<b>ENGINEERING SOURCE</b><i></i><i></i><i></i></div>';
+const wire='#bfcaeb',dark='#263958',blue='#294998',red='#c74b36',cream='#eae7d8';
+const signal=svg(sequence(24,i=>line('M'+(i*8)+' 63v'+(5+32*Math.sin(i*.28)**2),wire,3)));
+const routes=svg(sequence(3,i=>line('M-12 '+(95+i*94)+' H60 Q83 '+(95+i*94)+' 99 '+(130+i*54)+' L145 197 H205',blue,3))+sequence(3,i=>dot(-3,95+i*94,8,red))+line('M205 197H365',blue,3)+dot(205,197,25,blue)+dot(365,197,11,red)+['PDF','PNG','STEP'].map((s,i)=>label(4,81+i*94,s,dark)).join('')+label(204,249,'EXTRACT  /  REVIEW',dark));
+const plans=svg(sequence(5,i=>'<path d="M26 '+(217-i*25)+'l173 -94 160 77 -173 97z" fill="'+(i===4?'#faf8ef':'#c1cdc7')+'" stroke="#3c5753" stroke-width="2"/>')+line('M54 116l119 -60m-61 91 122 -61','#718681',2));
+const tiles=svg(sequence(9,i=>{const x=25+i%3*107,y=37+Math.floor(i/3)*106;return '<g transform="translate('+x+' '+y+')"><rect width="97" height="97" fill="'+(i===4?'#294998':'#f7f6ed')+'" stroke="#8092a6"/>'+line('M0 '+(75-i*4)+'Q45 2 97 '+(27+i*6),i===4?'#f7f6ed':blue,2)+dot(15,81,3,red)+'</g>'}));
+const cube=svg(sequence(10,i=>line('M32 '+(178+i*6)+'l108 -63 118 58 -111 70z',wire,1.6))+sequence(7,i=>line('M247 '+(127+i*19)+'h'+(101-(i%3)*18),i===3?'#eca08c':wire,3))+label(32,303,'STEP',wire)+label(247,303,'TEXT',wire));
+const pages=svg(sequence(4,i=>'<g transform="translate('+(23+i*46)+' '+(60+i*28)+')"><rect width="158" height="197" fill="'+['#c5b9a7','#e5d5ba','#f4eadb','#faf5e8'][i]+'" stroke="#897d69"/>'+label(16,31,['INPUT','ROLES','RULES','OUTPUT'][i],dark)+sequence(4,j=>line('M16 '+(63+j*21)+'h'+(105-j%2*22),'#b6a993',2))+'</g>'));
+const graph=svg(line('M40 194H105L175 96H267M105 194H267M105 194L175 294H267',cream,2)+dot(40,194,18,cream)+[96,194,294].map((y,i)=>'<rect x="258" y="'+(y-28)+'" width="108" height="56" rx="3" fill="'+(i===1?'#f6b599':cream)+'"/>'+label(273,y+5,['INPUT','AGENT','REVIEW'][i],dark)).join(''));
+const bike=svg([95,300].map(x=>'<circle cx="'+x+'" cy="245" r="72" stroke="'+dark+'" stroke-width="7"/>'+sequence(20,i=>{const a=i*Math.PI/10;return line('M'+x+' 245l'+(69*Math.cos(a))+' '+(69*Math.sin(a)),'#718984')})).join('')+line('M95 245l64 -98 44 98H95l162 -106 43 106M159 147l-11 -29m-16 0h37m88 21 -8 -28h32',blue,8)+dot(203,245,9,red));
+const sleepWave=svg(sequence(9,i=>line('M-120 '+(190+i*8)+'Q-12 '+(95+i*8)+' 80 '+(168+i*8)+'T288 '+(167+i*8),'#a4afbf')));
+const items=[
+['ai-check','Voice<br>assessment','AI 明检','Automotive · Product','#23395e','#f3f0e7',signal+panel('wide','ai-mingjian-workspace.png')],
+['flow','Document<br>flow','工程资料工作流','Manufacturing · Workflow','#e1e8ed',dark,routes],
+['agent','Engineering<br>assistant','工程设计师智能体','Manufacturing · Agent','#dbdfd8','#263b37',panel('workbench','manufacturing-agent-platform.png')],
+['business','From input<br>to delivery','工程交付流程','Manufacturing · Process','#e9e9df','#354c47',plans],
+['reader','Source<br>reader','工程资料读取','Dify · Plugin','#dadfed',dark,sheet('PDF',12,89,-11,'#e4e9f2')+sheet('DOCX',90,76,3,'#faf7ed')+sheet('STEP',164,110,12,'#f1eddf')],
+['tiler','Image<br>tiler','图纸切片','Dify · Plugin','#e5e8df',dark,tiles],
+['step','STEP<br>to text','三维文件转文本','Dify · Plugin','#283c5a','#f4eee1',cube],
+['skills','Business<br>requirements','业务需求分析','Method · Skill','#eadfcb','#423b32',pages],
+['skill-agent','Agent<br>architecture','业务需求转智能体架构 · 示意','Method · Skill','#3c5049','#f5f0df',graph],
+['synapse','Synapse','产品知识协作原型','Product · Prototype','#dbdee9','#272e4c',panel('syn','synapse-dashboard.png')],
+['bike-rental','Bike<br>rental','自行车租赁','Mobility · Product','#dce8dd','#223d37',bike],
+['sleep-companion','Sleep<br>companion','AI 助眠','Interaction · Concept','#e8e5de','#38435c',sleepWave+'<img class="sleep" src="sleep-screen.webp">']
+];
+for(const [id,title,cn,kind,bg,ink,art] of items){const el=document.createElement('article');el.id=id;el.style.setProperty('--paper',bg);el.style.setProperty('--ink',ink);el.innerHTML='<div class="type"><small>'+kind+'</small><h2>'+title+'</h2></div><div class="art">'+art+'</div><div class="cn">'+cn+'</div>';document.querySelector('main').append(el)}
+</script></html>

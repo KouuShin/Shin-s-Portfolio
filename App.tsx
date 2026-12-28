@@ -5,7 +5,7 @@ import { exhibits, filters, type Exhibit } from './content/exhibits';
 import { timelineEntries } from './content/portfolio';
 import { recruiterCases } from './content/recruiterCases';
 import { ProjectCaseViewer } from './components/ProjectCaseViewer';
-import { ProjectFilmPreview } from './components/ProjectFilmPreview';
+const covers = import.meta.glob<string>('./assets/covers/*.png', { eager: true, import: 'default' });
 import { CardSwap } from './components/CardSwap';
 import photo from './assets/sink-editorial-portrait.png';
 import { Photography } from './components/Photography';
@@ -60,10 +60,7 @@ export default function App(){
     {showIndex?<div className="editorial-index">{filtered.map((x,i)=><button key={x.id} onClick={()=>{setSelected(x.id);setShowIndex(false);}}><span>{String(i+1).padStart(2,'0')}</span><strong>{recruiterCases[x.id]?.title ?? x.title}</strong><small>{x.category}</small><ArrowUpRight size={16}/></button>)}</div>:<div className="gallery-scene gallery-swap">
      <span className="gallery-margin">{active.category}<br/><span>{active.project?.date||'An ongoing practice'}</span></span>
      <div className="gallery-object">
-      <CardSwap cards={filtered.map(item=>({id:item.id,title:item.title,src:item.image}))} activeId={active.id} onSelect={setSelected} renderMedia={(card,front)=>{
-       const item=filtered.find(x=>x.id===card.id)!;
-       return item.video||item.project?.video?<ProjectFilmPreview src={(item.video||item.project?.video)!} poster={item.image} title={item.title} enabled={front&&!detail}/>:item.image?<img className="csw-photo" draggable={false} src={item.image} alt={item.title}/>:<div className="diffusion-art"><span>Ideas,<br/>taking shape.</span><small>SCREENSHOT FORTHCOMING</small></div>;
-      }}/>
+      <CardSwap cards={filtered.map(item => ({ id: item.id, title: item.title, src: covers[`./assets/covers/${item.id}.png`] }))} activeId={active.id} onSelect={setSelected} />
       <div className="gallery-caption" aria-live="polite"><span>{active.tag}</span><h2>{activeCase?.title ?? active.title}</h2><p>{activeCase?.summary ?? active.description}</p></div>
       <button className="csw-open" onClick={()=>open(active)} aria-label={activeCase ? `阅读案例：${activeCase.title}` : `Open ${active.title}`}>{activeCase?'阅读案例':active.video||active.project?.video?'Play film':'Open project'} <ArrowUpRight size={13}/></button>
       <div className="gallery-navigation"><button aria-label="Previous project" onClick={()=>browse(-1)}><ArrowLeft size={17}/></button><span>{String(index+1).padStart(2,'0')} <i>/</i> {String(filtered.length).padStart(2,'0')}</span><button aria-label="Next project" onClick={()=>browse(1)}><ArrowRight size={17}/></button></div>
