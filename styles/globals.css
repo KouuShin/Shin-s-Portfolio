@@ -130,18 +130,13 @@
     color: var(--white);
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
+  /* Hide the indicators without changing which containers can scroll. */
+  * {
+    scrollbar-width: none;
   }
 
-  ::-webkit-scrollbar-track {
-    background: var(--white);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--black);
-    border: 3px solid var(--white);
-    border-radius: 999px;
+  *::-webkit-scrollbar {
+    display: none;
   }
 }
 
