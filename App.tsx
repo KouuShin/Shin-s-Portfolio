@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
-import { exhibits, filters, type Exhibit } from './content/exhibits';
+import { exhibits, type Exhibit } from './content/exhibits';
 import { timelineEntries } from './content/portfolio';
 import { recruiterCases } from './content/recruiterCases';
-import { ProjectCaseViewer } from './components/ProjectCaseViewer';
+import { ProjectStory } from './components/ProjectStory';
 const covers = import.meta.glob<string>('./assets/covers/*.png', { eager: true, import: 'default' });
 import { CardSwap } from './components/CardSwap';
 import photo from './assets/sink-editorial-portrait.png';
@@ -14,6 +14,13 @@ import './styles/editorial.css';
 
 type Page='Home'|'Work'|'Photography'|'About';
 const caseOrder = ['ai-check', 'flow'];
+const themes: Record<string, string[]> = {
+  '工程资料与复核': ['agent', 'business', 'flow', 'reader', 'tiler', 'step'],
+  '从业务需求到任务': ['ai-check', 'synapse', 'skills', 'skill-agent'],
+  '日常产品探索': ['bike-rental', 'sleep-companion'],
+};
+const filters = ['All', ...Object.keys(themes)];
+const matchesTheme = (item: Exhibit, theme: string) => theme === 'All' || themes[theme]?.includes(item.id);
 const orderedWork = [
  ...caseOrder.flatMap(id => exhibits.filter(item => item.id === id)),
  ...exhibits.filter(item => !caseOrder.includes(item.id)),
@@ -26,18 +33,18 @@ export default function App(){
  const [showIndex,setShowIndex]=useState(false);
  const [detail,setDetail]=useState<Exhibit|null>(null);
  const contactDialog=useRef<HTMLDialogElement>(null);
- const [zoom,setZoom]=useState(false);
+
  const dialog=useRef<HTMLDialogElement>(null);
  const lastFocus=useRef<HTMLElement|null>(null);
  const reduced=useReducedMotion();
 
- const filtered=orderedWork.filter(x=>filter==='All'||x.category===filter);
+ const filtered=orderedWork.filter(x=>matchesTheme(x, filter));
  const active=filtered.find(x=>x.id===selected)||filtered[0];
  const activeCase = recruiterCases[active.id];
  const detailCase = detail ? recruiterCases[detail.id] : undefined;
  const index=filtered.indexOf(active);
  const go=(next:Page)=>{setPage(next);window.scrollTo(0,0);};
- const open=(item:Exhibit)=>{lastFocus.current=document.activeElement as HTMLElement;setZoom(false);setDetail(item);};
+ const open=(item:Exhibit)=>{lastFocus.current=document.activeElement as HTMLElement;setDetail(item);};
  const closing=useRef(false);
  const close=async()=>{if(closing.current)return;closing.current=true;try{if(dialog.current&&!reduced)await dialog.current.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(12px) scale(.985)'}],{duration:150,easing:'ease-in'}).finished;}finally{setDetail(null);closing.current=false;}};
  const browse=(dir:number)=>{setSelected(filtered[(index+dir+filtered.length)%filtered.length].id);};
@@ -56,7 +63,7 @@ export default function App(){
    </section>}
    {page==='Work'&&<section className="editorial-work" aria-label="Selected work">
     <div className="work-heading"><h1>Things<br/><em>in the making.</em></h1><div className="work-tools"><button onClick={()=>setShowIndex(!showIndex)} aria-expanded={showIndex}>{showIndex?'Close index −':'View index +'}</button><span>{exhibits.length} selected pieces</span></div></div>
-    <div className="editorial-filters" aria-label="Filter work">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);}}>{f}<sup>{f==='All'?exhibits.length:exhibits.filter(x=>x.category===f).length}</sup></button>)}</div>
+    <div className="editorial-filters" aria-label="Filter work">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);}}>{f}<sup>{f==='All'?exhibits.length:exhibits.filter(x=>matchesTheme(x, f)).length}</sup></button>)}</div>
     {showIndex?<div className="editorial-index">{filtered.map((x,i)=><button key={x.id} onClick={()=>{setSelected(x.id);setShowIndex(false);}}><span>{String(i+1).padStart(2,'0')}</span><strong>{recruiterCases[x.id]?.title ?? x.title}</strong><small>{x.category}</small><ArrowUpRight size={16}/></button>)}</div>:<div className="gallery-scene gallery-swap">
      <span className="gallery-margin">{active.category}<br/><span>{active.project?.date||'An ongoing practice'}</span></span>
      <div className="gallery-object">
@@ -76,13 +83,7 @@ export default function App(){
   </motion.main>
   <footer className="journal-footer"><span>© 2026 Sink</span><span>Thoughtfully made. Always in progress.</span><button onClick={()=>go(page==='Home'?'Work':'Home')}>{page==='Home'?'Take a look ↗':'Back to the beginning ↗'}</button></footer>
   <dialog ref={contactDialog} className="contact-dialog" aria-labelledby="contact-title" onClick={e=>{if(e.target===e.currentTarget)contactDialog.current?.close();}}><button className="contact-close" autoFocus aria-label="Close contact" onClick={()=>contactDialog.current?.close()}><X size={20}/></button><span className="contact-eyebrow">A CONVERSATION STARTS HERE</span><h2 id="contact-title">Say hello.</h2><a className="contact-email" href="mailto:sink@163.com">sink@163.com <ArrowUpRight size={24}/></a><p>欢迎来信聊聊具体项目、岗位或合作机会。</p></dialog>
-  <dialog ref={dialog} className="detail-dialog journal-dialog" aria-labelledby="project-title" onCancel={e=>{e.preventDefault();void close();}} onClose={()=>setDetail(null)} onClick={e=>{if(e.target===e.currentTarget)close();}}>{detail&&<><div className="detail-header"><span className="mono">{detail.tag}</span><button autoFocus aria-label="Close project" onClick={close}><X size={21}/></button></div><h2 id="project-title">{detailCase?.title ?? detail.title}</h2><p>{detailCase?.summary ?? detail.description}</p>
-    {detailCase && <section className="case-story" aria-label="案例说明">
-     <h3>我参与的工作</h3><p>{detailCase.role}</p>
-     <h3>方案中的取舍</h3><p>{detailCase.decision}</p>
-     <h3>当前进展</h3><p>{detailCase.status}</p>
-    </section>}
-    {detail.project?<ProjectCaseViewer key={detail.id} project={detail.project}/>:detail.video?<div className="agent-film-detail"><video src={detail.video} poster={detail.image} controls playsInline preload="metadata" aria-label={`${detail.title} demonstration video`}/><ul>{detail.notes.map(n=><li key={n}>{n}</li>)}</ul></div>:<><button className="screenshot-zoom" onClick={()=>setZoom(!zoom)} disabled={!detail.image}>{detail.image?(zoom?'Fit to window ↙':'View image detail ↗'):'Original screenshot forthcoming'}</button>{detail.image?<div className={`evidence-image ${zoom?'evidence-zoomed':''}`}><img src={detail.image} alt={`${detail.title} — original screenshot`}/></div>:<div className="diffusion-art detail-diffusion"><span>Ideas, taking shape.</span></div>}<ul>{detail.notes.map(n=><li key={n}>{n}</li>)}</ul></>}</>}</dialog>
+  <dialog ref={dialog} className="detail-dialog journal-dialog editorial-case" aria-labelledby="project-title" onCancel={e=>{e.preventDefault();void close();}} onClose={()=>setDetail(null)} onClick={e=>{if(e.target===e.currentTarget)close();}}>{detail&&<><div className="detail-header"><button autoFocus aria-label="Close project" onClick={close}><X size={21}/></button></div><ProjectStory title={detailCase?.title ?? detail.title} key={detail.id} item={detail} cover={covers[`./assets/covers/${detail.id}.png`]} /></>}</dialog>
  </div>;
 }
 
